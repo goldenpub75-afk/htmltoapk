@@ -10,11 +10,14 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Setup Gradle 8.1
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.1
       - name: Build APK
         run: |
           cd android-template
-          chmod +x gradlew || true
-          ./gradlew assembleDebug || gradle assembleDebug
+          gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
